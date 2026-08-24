@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -27,6 +31,6 @@ jobs:
       - run: pip install .
       - run: miqyas examples/arabic_samples.csv --name example-regression --cer-threshold 0.15 --sarif-out miqyas.sarif
       - if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: miqyas.sarif
