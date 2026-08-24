@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "miqyas"
+version = "0.1.0"
+description = "Deterministic OCR quality gates with Arabic-aware normalization and CI reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ateeq Ghanam" }]
+keywords = ["ocr", "arabic", "rtl", "computer-vision", "quality-gates", "sarif"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+miqyas = "miqyas.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/miqyas"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
